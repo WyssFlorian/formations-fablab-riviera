@@ -423,7 +423,7 @@ const SAFETY = [
   { img: "g_noise", t: "Rester vigilant", d: "Surtout pendant les travaux répétitifs. Au moindre bruit ou comportement anormal : on arrête." }
 ];
 const EQUIP = [
-  "Le logo de la machine figure sur mon badge (formation suivie)",
+  "J'ai suivi la formation pour cette machine (en ligne + soirée pratique)",
   "La découpeuse laser ne tourne pas et la bande de LED rouge est éteinte",
   "J'ai appuyé une fois sur l'interrupteur « machines » à l'entrée du local",
   "Je porte des lunettes et des protections auditives",
@@ -477,8 +477,8 @@ const PHASES = {
 };
 /* m : machine concernée (absent = toutes) ; mode : uniquement en mode onglet / table pour la scie */
 const STEPS = [
-  { id: "badge", phase: "avant", title: "Vérifier que vous êtes formé", lead: "Le logo de la machine doit figurer sur votre badge.",
-    actions: ["Le logo de cette machine est sur mon badge", "En cas de doute, l'animateur vérifie mon statut de formation dans Clubdesk", "Je me sens à l'aise avec la tâche ; sinon je demande à une personne plus expérimentée"],
+  { id: "badge", phase: "avant", title: "Vérifier que vous êtes formé", lead: "Seules les personnes formées sur cette machine peuvent l'utiliser.",
+    actions: ["J'ai suivi la formation pour cette machine (en ligne + soirée pratique)", "En cas de doute, l'animateur vérifie mon statut de formation dans la base de donnée de suivi des formations", "Je me sens à l'aise avec la tâche ; sinon je demande à une personne plus expérimentée"],
     tips: ["Le Fablab et ses animateurs ne peuvent être tenus pour responsables en cas d'accident : si vous n'êtes pas à l'aise, demandez un complément de formation.", "Pas pratiqué depuis longtemps ? Redemandez un accompagnement : c'est prévu pour ça."],
     img: [], troubles: [] },
   { id: "courant", phase: "avant", title: "Vérifier le courant", lead: "Découpeuse laser et machines d'usinage partagent le même circuit de 10 A.",
@@ -534,7 +534,7 @@ const STEPS = [
   /* ----- Perceuse ----- */
   { id: "d-outil", phase: "perceuse", m: "perceuse", title: "Choisir l'outil", lead: "La bonne mèche pour la bonne matière, bien affûtée.",
     actions: ["Mèche adaptée à la matière (bois, métal, inox, plastique)", "La mèche est bien affûtée (arêtes nettes, pas de reflets ni d'éclats)", "Outil abîmé ou cassé : je le signale à l'animateur"],
-    tips: ["Mèche à bois (pointe centrale) : jamais dans le métal (destruction) ni le plastique (elle se « plante » et arrache la pièce).", "Une mèche qui ne perce pas est souvent usée, ou la matière est trop dure pour elle.", "Pas de taraudage à la machine : la perceuse n'a pas d'inversion du sens de rotation."],
+    tips: ["Mèche à bois (pointe centrale) : jamais dans le métal (destruction) ni le plastique (elle se « plante » et arrache la pièce).", "Une mèche qui ne perce pas est souvent usée, ou la matière est trop dure pour elle.", "Pas de taraudage à la machine : la perceuse n'a pas d'inversion du sens de rotation. Le mandrin et la pièce serrée peuvent guider le taraud dans l'axe du trou, mais on l'entraîne à la main, machine coupée, en tournant le mandrin."],
     img: ["d_sharp", "d_worn1"], cap: "Mèche bien affûtée et mèche usée", troubles: ["perce-pas"] },
   { id: "d-vitesse", phase: "perceuse", m: "perceuse", title: "Régler la vitesse", lead: "Grand trou = vitesse lente ; petit trou = vitesse rapide.",
     actions: ["La perceuse est débranchée (ou l'interrupteur du local coupé) avant d'ouvrir le capot", "Desserrer la vis moletée et ouvrir le capot ; desserrer les deux vis à ailettes noires", "Ramener le bloc moteur vers l'avant, passer la courroie sur deux poulies du même niveau en les faisant tourner", "Retendre en appuyant sur les deux tiges et resserrer les vis à ailettes ; refermer le capot et remettre la vis moletée"],
@@ -746,7 +746,7 @@ const TOOLS = [
   { img: "t_centre", n: "Mèche à centrer", mat: ["bois", "metal", "plastique"], d: "Avant-trou de guidage très rigide : la mèche suivante ne dévie pas (nœuds, tube alu). Tourner assez vite." },
   { img: "t_alesoir", n: "Alésoir droit et conique", mat: ["metal"], d: "Trous droits ou coniques très précis, pour le goupillage. Usage rare." },
   { img: "t_emery", n: "Rouleau abrasif Emery", mat: ["bois", "plastique", "metal"], d: "Poncer l'intérieur d'un trou ou des surfaces courbes." },
-  { img: "t_taraud", n: "Taraud machine", mat: [], d: "Impossible sur cette perceuse : elle n'a pas d'inversion du sens de rotation." }
+  { img: "t_taraud", n: "Taraud machine", mat: [], d: "Impossible sur cette perceuse : elle n'a pas d'inversion du sens de rotation. Elle peut quand même aider à garder le taraud dans l'axe : juste après le perçage, sans desserrer la pièce, serrez le taraud dans le mandrin. Machine coupée, l'entraînement se fait à la main en tournant le mandrin." }
 ];
 
 /* ---------- Vitesses de la perceuse ---------- */
@@ -776,7 +776,7 @@ const QUIZ = {
   commun: { name: "Sécurité commune", pass: 6, qs: [
     { q: "La bande de LED rouge s'allume pendant que vous sciez. Que faites-vous ?", a: ["Je termine ma série de coupes", "J'arrête la scie au plus vite et je ne redémarre pas avant qu'elle s'éteigne", "J'allume l'aspirateur pour aller plus vite"], ok: 1, why: "La LED signale que la laser tourne : le circuit 10 A ne supporte pas les deux. On arrête et on attend." },
     { q: "Peut-on porter des gants près d'une mèche ou d'une lame qui tourne ?", a: ["Oui, ils protègent des coupures", "Non, ils risquent d'être happés", "Seulement des gants fins"], ok: 1, why: "La Suva interdit les gants sur les machines à éléments rotatifs : ils peuvent être pris ou entraînés. Les gants servent à manipuler des objets tranchants, jamais à approcher un outil en mouvement." },
-    { q: "Comment savoir si quelqu'un est formé sur la perceuse ?", a: ["Il le dit", "Le logo de la machine figure sur son badge (et dans Clubdesk)", "Il a déjà vu quelqu'un l'utiliser"], ok: 1, why: "Le logo de la machine doit figurer sur le badge ; l'animateur peut vérifier dans Clubdesk." },
+    { q: "Comment savoir si quelqu'un est formé sur la perceuse ?", a: ["Il le dit", "Sa formation est enregistrée dans la base de donnée de suivi des formations", "Il a déjà vu quelqu'un l'utiliser"], ok: 1, why: "Seules les personnes formées peuvent utiliser la machine ; en cas de doute, l'animateur vérifie dans la base de donnée de suivi des formations." },
     { q: "Un ami apporte des planches de récupération peintes d'un chantier.", a: ["On peut les couper avec un masque", "La découpe de bois d'origine inconnue est interdite au Fablab", "On les coupe dehors"], ok: 1, why: "Plomb des peintures, arsenic et chrome du bois traité : interdit au Fablab." },
     { q: "La perceuse ne démarre pas. Premier réflexe ?", a: ["Démonter l'interrupteur", "Vérifier l'interrupteur à l'entrée du local et que la laser est arrêtée", "Brancher sur une rallonge"], ok: 1, why: "Les machines sont alimentées via l'interrupteur du local et des prises intelligentes coupées quand la laser tourne." },
     { q: "Comment nettoyer la poussière de bois après un ponçage ?", a: ["À la soufflette", "Au balai", "À l'aspirateur"], ok: 2, why: "La Suva recommande l'aspirateur : balai et soufflette remettent en l'air des poussières (hêtre, chêne) cancérogènes." },
@@ -796,7 +796,7 @@ const QUIZ = {
     { q: "Trou de 20 mm dans du bois, quelle vitesse ?", a: ["3 000 tr/min", "1 330 tr/min", "Peu importe"], ok: 1, why: "La table donne 1 410 à 1 540 tr/min pour 22 mm dans le bois : on prend la position juste en dessous, 1 330." },
     { q: "Percer une plaque d'acier de 3 mm :", a: ["Je la tiens fermement à la main", "Je la serre à l'étau et je lubrifie", "Je la pose sur la planche martyre"], ok: 1, why: "Métaux : étau (boulonné en cas de doute) et lubrifiant." },
     { q: "Pour changer de vitesse, la courroie va sur :", a: ["Deux poulies du même niveau", "N'importe quelles poulies", "La plus grande poulie du moteur"], ok: 0, why: "Toujours choisir deux poulies au même niveau, machine hors tension." },
-    { q: "Peut-on tarauder à la machine ?", a: ["Oui", "Non, pas d'inversion du sens de rotation"], ok: 1, why: "La perceuse n'a pas de dispositif d'inversion : pas de taraud machine." },
+    { q: "Peut-on tarauder à la machine ?", a: ["Oui", "Non, pas d'inversion du sens de rotation"], ok: 1, why: "La perceuse n'a pas de dispositif d'inversion : pas de taraud machine. On peut seulement s'en servir comme guide, en tournant le mandrin à la main, machine coupée." },
     { q: "La machine vibre pendant le perçage :", a: ["J'appuie plus fort pour passer", "Je diminue la vitesse et j'appuie moins fort", "J'augmente la vitesse"], ok: 1, why: "Vibrations : moins vite, moins fort, et vérifier la fixation de la pièce." }
   ] },
   ponceuse: { name: "Ponceuse à ruban", pass: 5, qs: [
@@ -1025,7 +1025,7 @@ V.accueil = () => `<section class="hero">
   ${soireeBox()}
   <section style="display:grid;gap:14px">
     <h2>Votre progression, machine par machine</h2>
-    <p class="muted">Chaque machine a son propre logo sur le badge : vous pouvez vous former à une seule d'entre elles. La partie sécurité commune vaut pour les trois.</p>
+    <p class="muted">Chaque machine a sa propre formation : vous pouvez vous former à une seule d'entre elles. La partie sécurité commune vaut pour les trois.</p>
     <div class="mprog">${MK.map(m => `<div class="card"><div class="row" style="justify-content:space-between"><span class="row" style="gap:10px"><span style="width:34px;height:34px;color:var(--amber)">${I[m]}</span><b>${esc(MACHINES[m].short)}</b></span>${mReady(m) ? `<span class="pill ok">Prêt pour la soirée pratique</span>` : `<span class="pill amber">${mSteps(m).filter(s => s[2]()).length} / ${mSteps(m).length}</span>`}</div>
       <ol>${mSteps(m).map(([r, t, f, a]) => `<li class="${f() ? "done" : ""}"><a href="#${r}" ${a ? `data-pick="${a}"` : ""}><i></i><span>${esc(t)}</span></a></li>`).join("")}</ol></div>`).join("")}</div>
   </section>
@@ -1040,7 +1040,7 @@ V.accueil = () => `<section class="hero">
 /* ===== Découverte rapide ===== */
 const DISC = [
   { t: "L'atelier en 30 secondes", vis: () => `<div class="hero-ph" style="background:var(--resin);padding:10px;border-radius:12px">${MK.map(k => `<figure><img src="${IMG(MACHINES[k].photo)}" alt=""><figcaption>${esc(MACHINES[k].short)}</figcaption></figure>`).join("")}</div>`,
-    body: `<p>Le local d'usinage du Fablab abrite trois machines « conventionnelles » : une <b>scie à onglets</b>, une <b>perceuse à colonne</b> et une <b>ponceuse à ruban</b>.</p><p>Ce sont des outils puissants : une mauvaise utilisation peut blesser gravement. Chacune demande une formation, et son logo sur votre badge.</p>` },
+    body: `<p>Le local d'usinage du Fablab abrite trois machines « conventionnelles » : une <b>scie à onglets</b>, une <b>perceuse à colonne</b> et une <b>ponceuse à ruban</b>.</p><p>Ce sont des outils puissants : une mauvaise utilisation peut blesser gravement. Chacune demande une formation.</p>` },
   { t: "La scie à onglets", img: "s_photo", cap: "Makita LH1201FL, lame de 305 mm",
     body: `<p>Elle coupe le bois à longueur, en angle (<b>onglet</b>) ou incliné (<b>biseau</b>), et les profilés d'aluminium fins.</p><p>Retournée, elle devient une <b>scie à table</b> pour couper une planche dans sa longueur (refente).</p>` },
   { t: "La perceuse à colonne", img: "d_photo", cap: "Mandrin jusqu'à 16 mm, 450 à 3 000 tr/min",
@@ -1053,7 +1053,7 @@ const DISC = [
     body: `<ul class="dots"><li><b>Lunettes</b> et <b>protections auditives</b>, à l'entrée du local.</li><li><b>Pas de gants</b> machine en marche (règle Suva) : un gant pris par la lame, la mèche ou la bande entraîne la main. Ils servent seulement à manipuler, machine arrêtée.</li></ul>` },
   { t: "Les 3 réflexes", vis: () => `<figure><img src="${IMG("d_drilling")}" alt="Perçage d'une pièce serrée à l'étau"><figcaption>Une pièce serrée, des mains loin de l'outil</figcaption></figure>`,
     body: `<ol class="dots"><li><b>La pièce est tenue</b> par la presse, l'étau ou le guide, pas par vos doigts.</li><li><b>On attend l'arrêt complet</b> avant de toucher la pièce, une chute ou un réglage.</li><li><b>On laisse propre</b> : outils rangés, tables à 90°, aspirateur jaune.</li></ol>` },
-  { t: "Envie d'essayer ?", vis: () => `<div class="card" style="display:grid;gap:8px;padding:16px"><span class="eyebrow">Pour être autorisé</span><div class="tbl"><table class="settings"><tbody><tr><th>Formation en ligne</th><td>Sécurité commune + la fiche de votre machine + les quiz</td></tr><tr><th>Soirée pratique au Fablab</th><td>Obligatoire, avec un animateur</td></tr><tr><th>Badge</th><td>Le logo de la machine doit y figurer</td></tr></tbody></table></div></div>`,
+  { t: "Envie d'essayer ?", vis: () => `<div class="card" style="display:grid;gap:8px;padding:16px"><span class="eyebrow">Pour être autorisé</span><div class="tbl"><table class="settings"><tbody><tr><th>Formation en ligne</th><td>Sécurité commune + la fiche de votre machine + les quiz</td></tr><tr><th>Soirée pratique au Fablab</th><td>Obligatoire, avec un animateur</td></tr><tr><th>Suivi</th><td>Votre formation est enregistrée dans la base de donnée de suivi des formations</td></tr></tbody></table></div></div>`,
     body: `<p>Faites la partie <b>sécurité commune</b>, puis la fiche et le quiz de la machine qui vous intéresse. Ensuite, la <b>soirée de formation pratique</b> au Fablab est obligatoire.</p><p>Vous pourrez redemander un accompagnement plus tard, à tout moment.</p>`, end: true }
 ];
 let discI = 0;
@@ -1109,7 +1109,7 @@ V.securite = () => `<div class="head"><span class="eyebrow">Étape 1 · Commun a
     <div class="card" style="display:grid;gap:10px"><span class="eyebrow">Les 3 dangers à retenir</span><h3>Un par machine</h3>
       ${MK.map(m => `<div class="row" style="gap:10px;align-items:flex-start;flex-wrap:nowrap"><span style="width:30px;height:30px;color:var(--danger);flex:none">${I[m]}</span><p><b>${esc(MACHINES[m].short)} :</b> ${esc(MACHINES[m].danger)}</p></div>`).join("")}</div>
   </div>
-  <div class="note"><b>Badge et Clubdesk.</b> Le logo de chaque machine doit apparaître sur le badge de la personne qui l'utilise. En cas de doute, l'animateur consulte le statut de formation du membre dans Clubdesk. Si vous n'êtes pas à l'aise pour une tâche, adressez-vous à une personne plus expérimentée ou demandez un complément de formation : le Fablab, ses animateurs et son comité ne peuvent être tenus pour responsables en cas d'accident.</div>
+  <div class="note"><b>Formé·e avant d'utiliser.</b> Seules les personnes formées sur une machine peuvent l'utiliser. En cas de doute, l'animateur consulte le statut de formation du membre dans la base de donnée de suivi des formations. Si vous n'êtes pas à l'aise pour une tâche, adressez-vous à une personne plus expérimentée ou demandez un complément de formation : le Fablab, ses animateurs et son comité ne peuvent être tenus pour responsables en cas d'accident.</div>
   <div class="grid2" style="align-items:start">
     <div class="warn">${I.warn}<div><b>En cas d'accident.</b> Arrêtez la machine avec son interrupteur (la perceuse n'a pas d'arrêt d'urgence : interrupteur sur le côté). Appelez le <b>144</b> si la blessure est grave, puis prévenez l'animateur. La <b>trousse de secours</b> est dans le local de la laser, sur le rebord de la fenêtre.</div></div>
     <div class="warn">${I.warn}<div><b>Fumée ou début de feu.</b> Le local a un détecteur de chaleur et de fumée. Dès que de la fumée apparaît : arrêtez le travail et aérez en ouvrant la fenêtre derrière les machines. L'animateur est formé pour la levée de doute (ECA) ; les membres évacuent. L'<b>extincteur</b> est dans le couloir. Jamais d'eau sur une machine sous tension.</div></div>
@@ -1387,7 +1387,7 @@ function setupHTML(a) {
   const tr = Object.entries(TRACKS).filter(([, t]) => t.m === a.m);
   return `<span class="eyebrow">Avant de commencer</span><h2 class="step-title">Votre travail</h2>
     <p class="muted">L'assistant adapte les étapes à la machine et au travail. Votre avancement est gardé dans ce navigateur.</p>
-    <div class="note"><b>Première fois ?</b> Il faut avoir suivi la soirée de formation pratique au Fablab et avoir le logo de la machine sur votre badge. Pas pratiqué depuis longtemps ou nouvelle technique : redemandez un accompagnement.</div>
+    <div class="note"><b>Première fois ?</b> Il faut avoir suivi la soirée de formation pratique au Fablab pour cette machine. Pas pratiqué depuis longtemps ou nouvelle technique : redemandez un accompagnement.</div>
     <div class="field"><label for="asName"><b>Nom du projet</b> <span class="muted">(facultatif)</span></label><input type="text" id="asName" maxlength="60" placeholder="Ex. : étagère, cadre photo, support…" value="${esc(a.name)}"></div>
     <div class="field"><b>Machine</b><div class="trackpick" id="asM">${MK.map(k => `<button data-v="${k}" class="${a.m === k ? "on" : ""}">${I[k]}<b>${esc(MACHINES[k].short)}</b></button>`).join("")}</div></div>
     ${a.m ? `<div class="field"><b>Travail</b><div class="trackpick" id="asTrack">${tr.map(([k, t]) => `<button data-v="${k}" class="${a.track === k ? "on" : ""}">${I[t.ic]}<b>${esc(t.short)}</b></button>`).join("")}<button data-v="" class="${!a.track ? "on" : ""}">${I.gen}<b>Autre travail</b></button></div></div>` : `<p class="muted" style="margin:0">Choisissez d'abord la machine.</p>`}
