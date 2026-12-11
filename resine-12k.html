@@ -378,6 +378,7 @@ const TRACKS = {
     settings: [
       ["Hauteur de couche", "0,05 mm", "Bon compromis précision / durée"],
       ["Résine", "Tough / ABS-like", "Plus résistante aux chocs que la résine standard"],
+      ["Exposition ecoResin", "8,5 s (pièces moyennes et grandes)", "Standard du Fablab depuis le 10 décembre 2026, avec levée lente (30 puis 120 mm/min) et 3,6 s de repos après retour"],
       ["Jeu d'assemblage", "+0,1 à 0,2 mm", "À prévoir dans le modèle (trous, axes, glissières)"],
       ["Orientation", "10 à 30°", "Les surfaces fonctionnelles loin des supports"],
       ["Couches de base", "Pas sur une surface cotée", "Les premières couches s'écrasent (pied d'éléphant)"],
@@ -451,6 +452,7 @@ const TRACKS = {
     settings: [
       ["Hauteur de couche", "0,05 mm", "0,1 mm possible si la résine le permet, après un test"],
       ["Orientation", "Inclinée (30 à 45°)", "Réduit fortement la surface de chaque couche"],
+      ["Exposition ecoResin", "8,5 s, base 6 × 45 s", "Standard du Fablab depuis le 10 décembre 2026 (levée lente, voir la fiche de la résine)"],
       ["Évidement", "Paroi de 2 à 3 mm", "Moins de résine et moins de poids sur les supports"],
       ["Trous d'évacuation", "3 à 5 mm, au moins 2", "Un trou d'entrée d'air et un trou de vidange"],
       ["Niveau de résine", "Bac à la ligne MAX", "Vérifier le volume nécessaire affiché par Chitubox"],
@@ -748,6 +750,7 @@ const TIPS = [
   { t: "Couche de 0,03 mm pour les détails", d: "Les visages et les petits personnages gagnent en finesse en 0,03 mm. Le temps d'impression augmente d'environ 60 %.", tags: ["figurines", "fichier"] },
   { t: "Socle séparé", d: "Imprimez le socle à part : la figurine s'oriente mieux et le socle reste bien plan.", tags: ["figurines", "fichier"] },
   { t: "Apprêt avant la peinture", d: "Après durcissement et ponçage, une sous-couche (apprêt) révèle les défauts et accroche la peinture.", tags: ["figurines", "post"] },
+  { t: "Local froid, résine épaisse", d: "À 21 °C ou moins, la résine (surtout la noire) devient plus visqueuse et les couches collent mal entre elles. Agitez longuement, laissez la box se réchauffer et, pour une pièce technique moyenne ou grande en ecoResin, utilisez le profil 8,5 s avec la levée lente.", tags: ["techniques", "grandes", "machine"] },
   { t: "Éprouvette de jeu", d: "Imprimez une petite plaque avec des trous de 4,9 / 5,0 / 5,1 / 5,2 mm pour connaître le jeu réel avec votre résine.", tags: ["techniques", "fichier"] },
   { t: "Taraudez après durcissement", d: "Les petits filetages imprimés sont fragiles. Modélisez un trou lisse et taraudez la pièce durcie.", tags: ["techniques", "post"] },
   { t: "Inserts filetés à chaud : non", d: "La résine durcie ne fond pas comme le PLA. Préférez des inserts collés ou des écrous prisonniers.", tags: ["techniques", "fichier"] },
@@ -787,7 +790,8 @@ const FABLAB_PROFILE = {
   name: "Profils Chitubox du Fablab (Sonic Mighty 12K)", file: "Phrozen_Sonic_Mighty_12K_all_00.cfgx",
   rows: [
     ["Couches de transition", "6 (tous les profils)"], ["Anticrénelage (anti-aliasing)", "Activé, niveau 1"],
-    ["Levée, résines standard", "2 mm à 30 mm/min puis 6 mm à 240 mm/min (ecoResin), ou 8 mm à 45 mm/min"],
+    ["Levée, résines standard", "2 mm à 30 mm/min puis 6 mm à 240 mm/min (ecoResin petites pièces), ou 8 mm à 45 mm/min"],
+    ["Levée, ecoResin pièces techniques moyennes et grandes", "3 mm à 30 mm/min puis 6 mm à 120 mm/min, retour 180 puis 75 mm/min, repos 1 s avant levée et 3,6 s après retour"],
     ["Levée, résines épaisses", "10 mm à 45 mm/min (Color Mix), 10 mm à 20 mm/min (souple)"],
     ["Pause avant levée", "0,5 à 0,6 s (1 s pour la souple)"], ["Pause après retour", "2 à 3 s"]
   ],
@@ -799,12 +803,13 @@ const FABLAB_PROFILE = {
   ]
 };
 const RESIN_CATALOG = [
-  { id: "eco", lastTest: "2026-11-12", lastTestLabel: "Paramètres testés récemment (confirmé par Florian le 12 novembre 2026)", match: "3DJake Eco", name: "3DJAKE ecoResin", colors: "Gris, noir", self: true, tracks: "Figurines, pièces techniques, grandes pièces",
+  { id: "eco", lastTest: "2026-12-10", lastTestLabel: "Réglages corrigés le 10 décembre 2026 (ecoResin noir, pièces techniques)", match: "3DJake Eco", name: "3DJAKE ecoResin", colors: "Gris, noir", self: true, tracks: "Figurines, pièces techniques, grandes pièces",
     use: "Résine standard économique : figurines, maquettes, prototypes.",
     fab: [["Hauteur de couche", "0,05 mm"], ["Exposition", "4,5 s (mesurée sur une Elegoo Mars 2 Pro)"], ["Température d'impression", "23 °C"], ["Durcissement", "UV 405 nm (essai fabricant : 30 min à 200 W)"]],
-    profiles: [["3DJake_ecoresin (standard)", "0,05 mm", "5,5 s", "6 × 45 s", "2 mm à 30 mm/min + 6 mm à 240 mm/min"], ["3DJake_ecoresin_fin (détails)", "0,04 mm", "4 s", "10 × 42 s", "8 mm à 30 mm/min + 4 mm à 100 mm/min, pause 3,5 s après levée"], ["3DJake_ecoresin (couche fine)", "0,025 mm", "3,5 s", "4 × 30 s", "2 mm à 30 mm/min + 6 mm à 240 mm/min"]],
+    profiles: [["3DJake_ecoresin (standard pièces techniques moyennes et grandes, depuis le 10 décembre 2026)", "0,05 mm", "8,5 s", "6 × 45 s", "3 mm à 30 mm/min + 6 mm à 120 mm/min (base et normale), retour 180 puis 75 mm/min (base : 75 puis 180) ; 6 couches de transition linéaires ; repos 1 s avant levée, 0 s après levée, 3,6 s après retour ; densité 1,21 g/ml"], ["3DJake_ecoresin (figurines et petites pièces)", "0,05 mm", "5,5 s", "6 × 45 s", "2 mm à 30 mm/min + 6 mm à 240 mm/min"], ["3DJake_ecoresin_fin (détails)", "0,04 mm", "4 s", "10 × 42 s", "8 mm à 30 mm/min + 4 mm à 100 mm/min, pause 3,5 s après levée"], ["3DJake_ecoresin (couche fine)", "0,025 mm", "3,5 s", "4 × 30 s", "2 mm à 30 mm/min + 6 mm à 240 mm/min"]],
     start: { couche: "0,05 mm", expo: "5,5 s", base: "6 × 45 s" }, tested: true,
-    note: "Trois profils existent au Fablab selon la finesse voulue. La fiche fabricant ne donne pas l'exposition des couches de base.",
+    startBig: { label: "pièces techniques moyennes et grandes", couche: "0,05 mm", expo: "8,5 s", base: "6 × 45 s", levee: "3 mm à 30 mm/min + 6 mm à 120 mm/min (base et normale), retour 180 puis 75 mm/min (base : 75 puis 180) ; 6 couches de transition linéaires ; repos 1 s avant levée, 0 s après levée, 3,6 s après retour ; densité 1,21 g/ml" },
+    note: "Pour les pièces techniques moyennes et grandes, le standard est 8,5 s depuis le 10 décembre 2026 : à 5,5 s, une pièce en ecoResin noire avait des couches mal collées entre elles (local à 21 °C, résine noire un peu trop visqueuse). Le profil 5,5 s reste valable pour les figurines et petites pièces ; les profils fins servent aux détails. La fiche fabricant ne donne pas l'exposition des couches de base.",
     src: [["Fiche technique 3DJAKE ecoResin (v1.1, mars 2024)", "https://3d.nice-cdn.com/upload/file/3DJAKE_ecoResin.pdf"]] },
   { id: "tough", lastTest: "2026-11-12", lastTestLabel: "Paramètres testés récemment (confirmé par Florian le 12 novembre 2026)", match: "3DJake Tough", name: "3DJAKE Resin Tough", colors: "Noir", self: true, tracks: "Pièces techniques, grandes pièces",
     use: "Résine résistante aux chocs : clips, supports, pièces fonctionnelles.",
@@ -1509,7 +1514,7 @@ const testAge = r => {
 };
 const testPill = r => { const t = testAge(r); return `<span class="tpill ${t.cls}" title="${esc(t.txt)}">${t.label}</span>`; };
 const resinOf = n => n ? RESIN_CATALOG.find(r => n.startsWith(r.match) || n.includes(r.match)) : null;
-const resinStartTable = () => `<div class="tbl"><table class="settings"><thead><tr><th>Résine</th><th>Couche</th><th>Exposition</th><th>Couches de base</th><th>Dernier test</th></tr></thead><tbody>${RESIN_CATALOG.filter(r => r.start).map(r => `<tr><th>${esc(r.name)}${r.tested ? "" : ` <span class="pill">estimation</span>`}${r.self ? "" : ` <span class="pill">sur demande</span>`}</th><td class="v">${esc(r.start.couche)}</td><td class="v">${esc(r.start.expo)}</td><td class="v">${esc(r.start.base)}</td><td>${testPill(r)}<br><span class="muted" style="font-size:.82rem">${esc(testAge(r).txt)}</span></td></tr>`).join("")}</tbody></table></div>`;
+const resinStartTable = () => `<div class="tbl"><table class="settings"><thead><tr><th>Résine</th><th>Couche</th><th>Exposition</th><th>Couches de base</th><th>Dernier test</th></tr></thead><tbody>${RESIN_CATALOG.filter(r => r.start).map(r => `<tr><th>${esc(r.name)}${r.tested ? "" : ` <span class="pill">estimation</span>`}${r.self ? "" : ` <span class="pill">sur demande</span>`}${r.startBig ? ` <span class="pill">figurines et petites pièces</span>` : ""}</th><td class="v">${esc(r.start.couche)}</td><td class="v">${esc(r.start.expo)}</td><td class="v">${esc(r.start.base)}</td><td>${testPill(r)}<br><span class="muted" style="font-size:.82rem">${esc(testAge(r).txt)}</span></td></tr>${r.startBig ? `<tr><th>${esc(r.name)} <span class="pill">${esc(r.startBig.label)}</span></th><td class="v">${esc(r.startBig.couche)}</td><td class="v">${esc(r.startBig.expo)}</td><td class="v">${esc(r.startBig.base)}</td><td>${testPill(r)}</td></tr>` : ""}`).join("")}</tbody></table></div>`;
 const RESIN_DISCLAIMER = "Les valeurs viennent des profils Chitubox du Fablab quand ils existent ; pour Elegoo et PrimaCreator, ce sont des estimations. Les réglages marqués « À retester » datent ou n'ont jamais été validés : profils anciens, résines stockées depuis plusieurs années, écran UV qui a vieilli. Faites la procédure « Tester une nouvelle résine » sur toute résine marquée « À retester », puis donnez la date et la valeur trouvée à Florian.";
 const profileBlock = () => `<div class="card" style="display:grid;gap:10px"><span class="eyebrow">Réglages communs</span><h3>${esc(FABLAB_PROFILE.name)}</h3>
   <div class="tbl"><table class="settings"><tbody>${FABLAB_PROFILE.rows.map(f => `<tr><th>${esc(f[0])}</th><td>${esc(f[1])}</td></tr>`).join("")}</tbody></table></div>
@@ -1517,7 +1522,9 @@ const profileBlock = () => `<div class="card" style="display:grid;gap:10px"><spa
   <div class="tbl"><table class="settings"><thead><tr><th>Autre profil</th><th>Couche</th><th>Exposition</th><th>Base</th><th></th></tr></thead><tbody>${FABLAB_PROFILE.others.map(o => `<tr><th>${esc(o[0])}</th><td class="v">${esc(o[1])}</td><td class="v">${esc(o[2])}</td><td class="v">${esc(o[3])}</td><td class="n">${esc(o[4])}</td></tr>`).join("")}</tbody></table></div>
   <div class="note" style="display:grid;gap:6px"><b>Où trouver le fichier des profils</b><span>Sur le kDrive du Fablab :</span><code class="mono" style="word-break:break-all">${esc(KDRIVE_PROFILES)}</code><span class="muted">Copiez ce fichier sur le PC, puis importez-le dans Chitubox. Pas d'accès au kDrive ? Demandez à Florian.</span></div>
   <p class="muted" style="font-size:.9rem">Dans Chitubox : paramètres de l'imprimante, puis « Importer » et choisissez ce fichier.</p></div>`;
-const resinNote = r => r && r.start ? `<div class="note"><b>${esc(r.name)} : ${r.tested ? "profil du Fablab" : "estimation (pas encore de profil)"}.</b> ${testPill(r)} <span class="muted">${esc(testAge(r).txt)}.</span><br> Couche ${esc(r.start.couche)}, exposition ${esc(r.start.expo)}, couches de base ${esc(r.start.base)}. <span class="muted">${esc(r.note)} Un profil déjà testé sur le PC du Fablab passe avant ces valeurs.</span></div>` : r ? `<div class="note"><b>${esc(r.name)}.</b> ${esc(r.note)}</div>` : "";
+const isBigTech = a => a && ((a.track === "techniques" && a.size !== "petite") || a.track === "grandes");
+const startFor = (r, a) => (r.startBig && isBigTech(a)) ? r.startBig : r.start;
+const resinNote = (r, a) => r && r.start ? `<div class="note"><b>${esc(r.name)} : ${r.tested ? "profil du Fablab" : "estimation (pas encore de profil)"}${startFor(r, a).label ? " pour " + esc(startFor(r, a).label) : ""}.</b> ${testPill(r)} <span class="muted">${esc(testAge(r).txt)}.</span><br> Couche ${esc(startFor(r, a).couche)}, exposition ${esc(startFor(r, a).expo)}, couches de base ${esc(startFor(r, a).base)}.${startFor(r, a).levee ? `<br>Levée et pauses : ${esc(startFor(r, a).levee)}.` : ""} <span class="muted">${esc(r.note)} Un profil déjà testé sur le PC du Fablab passe avant ces valeurs.</span></div>` : r ? `<div class="note"><b>${esc(r.name)}.</b> ${esc(r.note)}</div>` : "";
 const resinCard = r => `<details class="card"><summary style="cursor:pointer;display:grid;gap:4px"><span class="row" style="gap:8px;justify-content:space-between"><b>${esc(r.name)}</b>${r.self ? `<span class="pill amber">libre service</span>` : `<span class="pill">demander à Florian</span>`}</span><span class="muted">${esc(r.colors)} · ${esc(r.tracks)}</span><span class="row" style="gap:8px">${testPill(r)}<span class="muted" style="font-size:.88rem">${esc(testAge(r).txt)}</span></span></summary>
   <div style="display:grid;gap:10px;margin-top:12px"><p>${esc(r.use)}</p>
   <h4>Valeurs du fabricant</h4><div class="tbl"><table class="settings"><tbody>${r.fab.map(f => `<tr><th>${esc(f[0])}</th><td>${esc(f[1])}</td></tr>`).join("")}</tbody></table></div>
@@ -1599,7 +1606,7 @@ function stepHTML(s, i) {
     <h2 class="step-title" id="stepH" tabindex="-1">${esc(s.title)}</h2>
     <p style="font-size:1.12rem">${esc(s.lead)}</p>
     ${s.warn ? warnBox(s.warn) : ""}
-    ${s.id === "parametres" ? (resinOf(a.resin) ? resinNote(resinOf(a.resin)) : `<div class="note" style="display:grid;gap:10px"><b>Paramètres de départ</b>${resinStartTable()}</div>`) : ""}
+    ${s.id === "parametres" ? (resinOf(a.resin) ? resinNote(resinOf(a.resin), a) : `<div class="note" style="display:grid;gap:10px"><b>Paramètres de départ</b>${resinStartTable()}</div>`) : ""}
     ${trackTip ? `<div class="trackbox">${TRACK_IC[a.track]}<div><b>Pour votre pièce (${TRACKS[a.track].short.toLowerCase()})</b><p>${esc(trackTip)}</p></div></div>` : ""}
     ${sizeTip ? `<div class="trackbox">${TRACK_IC.grandes}<div><b>Grande pièce</b><p>${esc(sizeTip)}</p></div></div>` : ""}
     <div class="equip" id="asChecks">${s.actions.map((x, j) => `<label class="check ${ck[j] ? "on" : ""}"><input type="checkbox" data-j="${j}" ${ck[j] ? "checked" : ""}><span>${esc(x)}</span></label>`).join("")}</div>
